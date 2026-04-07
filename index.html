@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT'S ME: A Red Panda's Personal Website</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;0,800;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #1a1210;
+  color: #f5e6d3;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+.mono { font-family: 'Space Mono', monospace; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  background: radial-gradient(ellipse at 50% 80%, #2d1a12 0%, #1a1210 70%);
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(204,85,0,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.5; transform: translateX(-50%) scale(0.9); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.1); }
+}
+
+.face {
+  font-size: 8rem;
+  position: relative;
+  z-index: 1;
+  animation: wiggle 3s ease-in-out infinite;
+  margin-bottom: 24px;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(5deg); }
+  75% { transform: rotate(-5deg); }
+}
+
+h1 {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 16px;
+}
+
+h1 .its { color: #cc5500; }
+h1 .me { color: #ff8c42; text-shadow: 0 0 30px rgba(255,140,66,0.3); }
+
+.intro {
+  font-size: 1.15rem;
+  color: #aa9080;
+  max-width: 480px;
+  position: relative;
+  z-index: 1;
+  font-style: italic;
+}
+
+/* SECTION */
+.section {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  color: #ff8c42;
+}
+
+.panda-says {
+  background: rgba(204,85,0,0.06);
+  border: 1px solid rgba(204,85,0,0.12);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.panda-says::before {
+  content: '🔴🐼';
+  position: absolute;
+  top: -14px;
+  left: 20px;
+  font-size: 1rem;
+  background: #1a1210;
+  padding: 0 8px;
+}
+
+.panda-says p {
+  color: #ddc8b0;
+  margin-bottom: 12px;
+}
+
+.panda-says p:last-child { margin-bottom: 0; }
+
+.correction {
+  display: inline-block;
+  background: rgba(255,80,80,0.08);
+  border-bottom: 1px dashed rgba(255,80,80,0.4);
+  padding: 0 4px;
+  color: #ff8080;
+  font-size: 0.8rem;
+  font-family: 'Space Mono', monospace;
+  margin-left: 4px;
+}
+
+.its-counter {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(26,18,16,0.9);
+  border: 1px solid rgba(204,85,0,0.2);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: #cc5500;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.its-count {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ff8c42;
+  display: block;
+}
+
+/* FACTS */
+.fact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 32px 0;
+}
+
+.fact {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.fact-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.fact-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.fact-note {
+  font-size: 0.8rem;
+  color: #776;
+  margin-top: 4px;
+}
+
+/* DIARY */
+.diary-entry {
+  border-left: 3px solid rgba(204,85,0,0.2);
+  padding: 20px 0 20px 24px;
+  margin-bottom: 32px;
+}
+
+.diary-date {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: #cc5500;
+  margin-bottom: 8px;
+}
+
+.diary-text {
+  color: #bba898;
+  font-size: 1rem;
+}
+
+/* GALLERY */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.mood {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.mood-emoji {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+.mood-label {
+  font-size: 0.75rem;
+  color: #776;
+}
+
+/* LETTER */
+.letter {
+  background: rgba(204,85,0,0.04);
+  border: 1px solid rgba(204,85,0,0.1);
+  border-radius: 16px;
+  padding: 40px 32px;
+  margin: 40px 0;
+  position: relative;
+}
+
+.letter::before {
+  content: '~ a letter ~';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a1210;
+  padding: 0 16px;
+  font-size: 0.75rem;
+  color: #665;
+  font-style: italic;
+}
+
+.letter p {
+  color: #bba898;
+  margin-bottom: 16px;
+}
+
+.letter .sign-off {
+  font-style: italic;
+  color: #cc5500;
+  margin-top: 24px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 60px 24px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: #333;
+  letter-spacing: 0.12em;
+  border-top: 1px solid rgba(204,85,0,0.05);
+}
+
+@media (max-width: 600px) {
+  .fact-grid, .mood-grid { grid-template-columns: 1fr; }
+  .face { font-size: 5rem; }
+  .its-counter { bottom: 10px; right: 10px; padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ITS COUNTER -->
+<div class="its-counter">
+  ITS/IT'S COUNT<br>
+  <span class="its-count" id="itsCount">0</span>
+  AND COUNTING
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="face">&#x1F9A8;</div>
+  <h1>Hello. <span class="its">It's</span> me.<br>I am <span class="me">a red panda</span>.</h1>
+  <p class="intro">This is my personal website. It's very important. Its purpose is to tell you about my life, which is happening right now, because I am not able to use past tense.</p>
+</section>
+
+<!-- ABOUT -->
+<section class="section">
+  <h2>About Me (It's Complicated)</h2>
+
+  <div class="panda-says">
+    <p>My name is Mochi and I am a red panda. I live in a tree. It's a very good tree. Its branches are strong and its leaves are the perfect amount of crunchy.</p>
+    <p>Many people think I am a regular panda. This is wrong. It's a common mistake. A regular panda is large and it's black and white. I am small and it's orange and brown, which is clearly better. Its not even close. <span class="correction">[sic: its]</span></p>
+    <p>I am also not a fox. I know it's confusing. Its face is similar, sure. But a fox is not climbing a tree right now and eating bamboo. I am. It's happening as you read this.</p>
+  </div>
+
+  <div class="fact-grid">
+    <div class="fact">
+      <div class="fact-label">CURRENT WEIGHT</div>
+      <div class="fact-value">5.2 kg</div>
+      <div class="fact-note">It's mostly fluff</div>
+    </div>
+    <div class="fact">
+      <div class="fact-label">TAIL LENGTH</div>
+      <div class="fact-value">47 cm</div>
+      <div class="fact-note">Its purpose: balance + fashion</div>
+    </div>
+    <div class="fact">
+      <div class="fact-label">DAILY BAMBOO</div>
+      <div class="fact-value">1.5 kg</div>
+      <div class="fact-note">It's not enough honestly</div>
+    </div>
+    <div class="fact">
+      <div class="fact-label">NAPS PER DAY</div>
+      <div class="fact-value">6 to 11</div>
+      <div class="fact-note">Its a flexible schedule</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIARY -->
+<section class="section">
+  <h2>My Diary (Present Tense Only)</h2>
+
+  <div class="diary-entry">
+    <div class="diary-date">MONDAY</div>
+    <p class="diary-text">I wake up. It's cold. I look at the snow and I am not impressed. Its falling on my face. I go back inside the tree. It's the right decision. I eat bamboo. Its crunch is satisfying. A bird is looking at me. I am looking at it. It's a staring contest now. I win. Obviously.</p>
+  </div>
+
+  <div class="diary-entry">
+    <div class="diary-date">TUESDAY</div>
+    <p class="diary-text">A human is pointing a camera at me. It's very rude. I show them my best angle anyway because its important to be professional. They say "oh my god it's so cute." I know. It's not news. I do a stretch. They take 47 photos. Its fine. I am generous with my time.</p>
+  </div>
+
+  <div class="diary-entry">
+    <div class="diary-date">WEDNESDAY</div>
+    <p class="diary-text">I discover a new branch. It's slightly to the left of my usual branch. Its texture is different. I sit on it for four hours to form an opinion. My opinion: it's acceptable. I add it to my branch rotation. Its position in the ranking is third.</p>
+  </div>
+
+  <div class="diary-entry">
+    <div class="diary-date">THURSDAY</div>
+    <p class="diary-text">Another red panda is in my tree. It's outrageous. This is MY tree. Its boundaries are clearly marked (I sit on all of its branches regularly). I puff up my tail. It's very intimidating. The other panda also puff up its tail. Now there are two large tails. Its a standoff. We both fall asleep. It's how diplomacy works.</p>
+  </div>
+
+  <div class="diary-entry">
+    <div class="diary-date">FRIDAY</div>
+    <p class="diary-text">The zookeeper bring me an apple. It's a good apple. Its skin is red, like me. I feel a connection. I eat it in exactly three bites. It's gone now but I am not sad because sadness require past tense and I am not able to do that.</p>
+  </div>
+
+  <div class="diary-entry">
+    <div class="diary-date">WEEKEND</div>
+    <p class="diary-text">I am not available. It's my personal time. Its none of your business what I am doing. (It's sleeping. I am sleeping.)</p>
+  </div>
+</section>
+
+<!-- MOODS -->
+<section class="section">
+  <h2>My Mood Gallery</h2>
+  <p style="color:#887; margin-bottom:24px;">It's important to express feelings. Its what makes us alive. Here is every mood I am capable of:</p>
+
+  <div class="mood-grid">
+    <div class="mood">
+      <div class="mood-emoji">&#x1F60A;</div>
+      <div class="mood-label">It's bamboo time</div>
+    </div>
+    <div class="mood">
+      <div class="mood-emoji">&#x1F634;</div>
+      <div class="mood-label">Its nap o'clock</div>
+    </div>
+    <div class="mood">
+      <div class="mood-emoji">&#x1F633;</div>
+      <div class="mood-label">It's a camera</div>
+    </div>
+    <div class="mood">
+      <div class="mood-emoji">&#x1F620;</div>
+      <div class="mood-label">Its MY branch</div>
+    </div>
+    <div class="mood">
+      <div class="mood-emoji">&#x1F914;</div>
+      <div class="mood-label">Is it's or its?</div>
+    </div>
+    <div class="mood">
+      <div class="mood-emoji">&#x1F60D;</div>
+      <div class="mood-label">It's snowing</div>
+    </div>
+  </div>
+</section>
+
+<!-- GRAMMAR -->
+<section class="section">
+  <h2>A Note on Grammar</h2>
+
+  <div class="panda-says">
+    <p>People keep telling me I am using "its" and "it's" wrong. But here is the thing: I am a red panda. English is not my first language. Its my third. My first language is Chittering and my second is Aggressive Tail Puffing.</p>
+    <p>Also I am not understanding the difference. "It's" means "it is." "Its" means "belonging to it." But what if something IS belonging? Then it's its, and its it's. It's confusing. Its rules are silly.</p>
+    <p>I choose to use both, everywhere, all the time. It's my right. Its a free tree.</p>
+  </div>
+
+  <div class="panda-says">
+    <p>Also I am not able to use past tense. Everything is happening now. I am eating bamboo now. I am sitting in a tree now. I am writing this website now. Nothing is ever finishing. Everything is always in progress. It's exhausting but it's also very zen.</p>
+    <p>My therapist say it's a "temporal processing issue." I say its a lifestyle choice.</p>
+  </div>
+</section>
+
+<!-- OPINIONS -->
+<section class="section">
+  <h2>My Opinions (It's a Short List)</h2>
+
+  <div class="panda-says">
+    <p><strong>On giant pandas:</strong> Overrate. (That is present tense. I am overrating them right now.) They get all the attention. It's unfair. Its marketing budget is clearly bigger. I am cuter and its not even a debate.</p>
+  </div>
+
+  <div class="panda-says">
+    <p><strong>On raccoons:</strong> People say we look similar. It's offensive. A raccoon is going through bins. I am sitting in a tree eating bamboo with dignity. Its completely different energy.</p>
+  </div>
+
+  <div class="panda-says">
+    <p><strong>On Firefox:</strong> The browser is using my face as its logo for years and I am not receiving any royalties. It's theft. Its lawyers are in contact with my lawyers. (My lawyer is a particularly stern-looking owl.)</p>
+  </div>
+
+  <div class="panda-says">
+    <p><strong>On snow:</strong> It's perfect. Its cold. Its soft. I roll in it. I am rolling in it right now, in my mind. Actually I am sitting in a tree. But it's snowing and its beautiful and its covering my tail and I am looking like a fluffy orange snowball. It's the peak of my existence.</p>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="section">
+  <div class="letter">
+    <p>Dear human who is reading this,</p>
+    <p>Thank you for visiting my website. It's very kind. Its existence make me happy. I am appreciating you right now, in this moment, because it's the only moment I have access to.</p>
+    <p>If you are ever feeling sad, please remember: somewhere in the Himalayas, a small orange creature is sitting in a tree, eating bamboo, and it's thinking about absolutely nothing. Its mind is empty. Its tail is fluffy. It's at peace.</p>
+    <p>That creature is me. And it's okay to be like me sometimes.</p>
+    <p>Except the grammar part. Its probably better to fix that.</p>
+    <p class="sign-off">With bamboo and warmth,<br>
+    Mochi the Red Panda<br>
+    <span style="font-size:0.8rem; color:#776;">(It's my real name. Its on my birth certificate. I am not making it up.)</span></p>
+  </div>
+</section>
+
+<footer>
+  A G2G LAUNCH PRODUCTION &middot; ITS A WEBSITE &middot; IT'S DEPLOYED IN 30 SECONDS &middot; NO RED PANDAS ARE HARMED &middot; SEVERAL ARE FLATTERED &middot; THE OWL LAWYER IS MONITORING THIS
+</footer>
+
+<script>
+// Count all "its" and "it's" on the page
+function countIts() {
+  const text = document.body.innerText;
+  const matches = text.match(/\bits\b|\bit's\b/gi);
+  const count = matches ? matches.length : 0;
+  document.getElementById('itsCount').textContent = count;
+}
+countIts();
+</script>
+
+</body>
+</html>
